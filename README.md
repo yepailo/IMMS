@@ -1,4 +1,4 @@
-# Standard cell hands-on: a parameterised inverter in SkyWater 130 nm
+# Standard cell - A parameterised inverter in SkyWater 130 nm
 
 A small Python project that does, in miniature, what the IMMS project is about:
 
@@ -9,7 +9,7 @@ A small Python project that does, in miniature, what the IMMS project is about:
 
 Everything was tested with Python 3.12 and `klayout` 0.30.
 
-## 1. Set up (about 15 minutes)
+## 1. Set up 
 
 ```bash
 python -m venv venv
@@ -37,7 +37,7 @@ The layers show as numbers. Find these:
 
 Measure the cell with the ruler: 1.38 × 2.72 µm (3 sites wide).
 
-## 3. Generate your own inverter
+## 3. Generate inverter
 
 ```bash
 python inverter_gen.py                                   # X1: wn=0.65, wp=1.0, 1 finger
@@ -72,25 +72,7 @@ python inverter_gen.py --demo-lvs-error --out bad_lvs.gds && python check_cell.p
 - The DRC demo moves the gate 0.03 µm towards the contacts: rules licon.11a and poly.7 fail.
 - The LVS demo forgets to connect the NMOS drain to the output: the layout is DRC-clean but the circuit is wrong. That's why both checks are needed.
 
-## 6. Compare with the official library (a mini "reproduction study")
 
-| Cell | Your generator | sky130_fd_sc_hd | Gap |
-|---|---|---|---|
-| X1 (wn 0.65, wp 1.0) | 1.38 µm | 1.38 µm (inv_1) | 0 |
-| X2 (wn 1.3, wp 2.0) | 1.84 µm | 1.38 µm (inv_2) | +1 site |
-| X4 (wn 2.6, wp 4.0) | 2.76 µm | 2.30 µm (inv_4) | +1 site |
-
-Exercise: open inv_2 next to your X2 and work out how the hand-drawn cell fits two fingers into 3 sites. Then change the generator to match. This is the kind of comparison the IMMS project does at scale.
-
-## 7. Next steps
+## 6. Render
 
 - Render pictures: `python render.py inv_wn0p65_wp1p0_f1.gds inv_x1.png`
-- Write a NAND2 generator (two gates; NMOS in series, PMOS in parallel). The same code structure works.
-- Run the official sign-off checks (Magic + Netgen, or KLayout's sky130 DRC deck). The easiest way is an all-in-one setup such as the IIC-OSIC-TOOLS Docker image, or installing the PDK with open_pdks/volare.
-- Put this folder on GitHub with the pictures in the README.
-
-## Honest limits (say these in the interview too)
-
-- The DRC covers 19 rules, not the full deck. It's a learning tool, not sign-off.
-- The LVS uses 3-terminal transistors (no bulk connection check) and no device types (hvt vs standard).
-- The vertical floorplan (poly contact position, diffusion rows) is fixed to the hd template, not computed.
