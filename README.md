@@ -76,3 +76,5 @@ python inverter_gen.py --demo-lvs-error --out bad_lvs.gds && python check_cell.p
 ## 6. Render
 
 - Render pictures: `python render.py inv_wn0p65_wp1p0_f1.gds inv_x1.png`
+- <img width="700" height="900" alt="image" src="https://github.com/user-attachments/assets/7636234b-2e08-4630-8133-3d3703bf2f53" />
+
