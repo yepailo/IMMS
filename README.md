@@ -7,7 +7,7 @@ A small Python project that does, in miniature, what the IMMS project is about:
 3. **Validation** (`check_cell.py`): a mini DRC (19 real sky130 rules) and an LVS that extracts the transistors from the layout and compares them with the inverter schematic.
 4. **Pictures** (`render.py`): PNG images of any cell.
 
-Everything was tested with Python 3.12 and `klayout` 0.30.
+
 
 ## 1. Set up 
 
